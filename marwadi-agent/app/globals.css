@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Warm Marwar sandstone + emerald kiosk. Forced light so elders always see the same screen. */
+:root {
+  color-scheme: light;
+
+  --background: 38 42% 93%;
+  --surface: 36 48% 90%;
+  --surface-elevated: 38 55% 96%;
+
+  --card: 40 60% 97%;
+  --card-foreground: 24 28% 14%;
+  --popover: 40 60% 97%;
+  --popover-foreground: 24 28% 14%;
+  --muted: 36 28% 88%;
+
+  --border: 32 28% 78%;
+  --input: 32 28% 78%;
+
+  --foreground: 24 28% 14%;
+  --muted-foreground: 28 16% 38%;
+
+  --primary: 158 75% 24%;
+  --primary-foreground: 40 55% 97%;
+
+  --secondary: 36 40% 90%;
+  --secondary-foreground: 24 28% 14%;
+
+  --accent: 32 90% 46%;
+  --accent-foreground: 24 28% 14%;
+
+  --destructive: 0 72% 46%;
+  --destructive-foreground: 0 0% 100%;
+
+  --ring: 158 75% 24%;
+  --radius: 1rem;
+
+  --chart-1: 158 75% 24%;
+  --chart-2: 32 90% 46%;
+  --chart-3: 24 28% 30%;
+  --chart-4: 0 72% 46%;
+  --chart-5: 150 50% 40%;
+
+  --sidebar-background: 40 60% 97%;
+  --sidebar-foreground: 24 28% 14%;
+  --sidebar-primary: 158 75% 24%;
+  --sidebar-primary-foreground: 40 55% 97%;
+  --sidebar-accent: 36 40% 90%;
+  --sidebar-accent-foreground: 24 28% 14%;
+  --sidebar-border: 32 28% 78%;
+  --sidebar-ring: 158 75% 24%;
+
+  --viz-stop-1: 158 75% 28%;
+  --viz-stop-2: 32 80% 52%;
+  --viz-stop-3: 18 55% 42%;
+
+  --font-sans: var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up-d1 { animation-delay: 60ms; }
+.animate-fade-up-d2 { animation-delay: 120ms; }
+.animate-fade-up-d3 { animation-delay: 180ms; }
+
+@keyframes sahayak-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(15, 107, 75, 0.35); }
+  50% { box-shadow: 0 0 0 16px rgba(15, 107, 75, 0); }
+}
+
+.sahayak-pulse {
+  animation: sahayak-pulse 2.2s ease-out infinite;
+}
+
+@keyframes sahayak-listen {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.38); }
+  50% { box-shadow: 0 0 0 16px rgba(217, 119, 6, 0); }
+}
+
+.sahayak-listen {
+  animation: sahayak-listen 1.8s ease-out infinite;
+}
+
+.conversation-mic-host {
+  flex-shrink: 0;
+}
+.conversation-mic-host > button {
+  aspect-ratio: 1 / 1;
+  width: 4.25rem;
+  height: 4.25rem;
+  min-width: 4.25rem;
+  min-height: 4.25rem;
+  max-width: 4.25rem;
+  max-height: 4.25rem;
+  border-radius: 9999px;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: visible;
+}
+@media (min-width: 640px) {
+  .conversation-mic-host > button {
+    width: 4.75rem;
+    height: 4.75rem;
+    min-width: 4.75rem;
+    min-height: 4.75rem;
+    max-width: 4.75rem;
+    max-height: 4.75rem;
+  }
+}
+
+.step-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1.25rem;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+.step-slider:disabled { cursor: not-allowed; opacity: 0.5; }
+.step-slider:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff8ec, 0 0 0 4px hsl(var(--ring)); }
+.step-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, hsl(var(--primary)) var(--slider-fill, 0%), #d7c4a3 var(--slider-fill, 0%));
+}
+.step-slider::-moz-range-track { height: 6px; border-radius: 9999px; background: #d7c4a3; }
+.step-slider::-moz-range-progress { height: 6px; border-radius: 9999px; background: hsl(var(--primary)); }
+.step-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1.25rem;
+  width: 1.25rem;
+  margin-top: -7px;
+  border-radius: 9999px;
+  border: 2px solid hsl(var(--primary));
+  background: #fff8ec;
+}
+.step-slider::-moz-range-thumb {
+  height: 1.25rem;
+  width: 1.25rem;
+  border-radius: 9999px;
+  border: 2px solid hsl(var(--primary));
+  background: #fff8ec;
+}
